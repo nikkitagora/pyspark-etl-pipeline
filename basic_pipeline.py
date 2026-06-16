@@ -19,8 +19,8 @@ StructField("order_total", DoubleType(), True)
 # Read the CSV file into a DataFrame with the defined schema
 df = spark.read.option("header", True).schema(schema).csv("customer_orders.csv")
 
-# Transform the DataFrame: filter orders greater than 100, create a full name column, and select relevant columns
-df_transformed = df.filter(df["order_total"] > 100) \
+# Transform the DataFrame: filter orders greater than 50, create a full name column, and select relevant columns
+df_transformed = df.filter(df["order_total"] > 50) \
 .withColumn("full_name", concat_ws(" ", df.first_name, df.last_name)) \
 .withColumn("order_date", date_format("order_date", "dd/MM/yyyy")) \
 .select("customer_id", "full_name", "order_date", "order_total") \
